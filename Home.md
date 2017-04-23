@@ -1,15 +1,21 @@
 Prerequisites : 
 
 1: Get IP address of all the servers going to be used either as Master or Slave.
+
 2: Get root access on all the servers going to be used either as Master or Slave.
+
 3: All servers database going to be used either as Master or Slave should be in sync. Please use below mentioned query to confirm databases size on each server before proceeding.
 
 SELECT table_schema AS "Database", ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) AS "Size (MB)" FROM information_schema.TABLES GROUP BY table_schema order by 2 desc;
 
 4: Steps specified for Master should be run first before running the steps specified for Slave/Slaves.
+
 5: InnoDB settings  in /etc/my.cnf  should be same on all servers.
+
 6: All parameters in /etc/my.cnf should be same on all servers.
+
 7: WSREP cluster settings in /etc/my.cnf should be commented on all servers.
+
 8: As a precautionary measure take a dump of the database.
 
 *** Current steps are for the scenario when replication is being set up for one master and two slaves.
